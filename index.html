@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>I Love You Sayang ❤</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<style>
+/* ===== GENERAL ===== */
+html,body{
+  margin:0;
+  height:100%;
+  color:white;
+  font-family:Poppins, sans-serif;
+  overflow:hidden;
+  background: radial-gradient(circle at top,#ff7aa2,#281733,#0a0a14);
+}
+
+/* ===== COUNTDOWN ===== */
+#countdown{
+  position:fixed; inset:0;
+  display:flex; justify-content:center; align-items:center;
+  background:rgba(0,0,0,0.35); backdrop-filter:blur(5px);
+  z-index:50;
+}
+#countNum{
+  font-size:150px;
+  font-weight:900;
+  animation:pop .6s;
+}
+@keyframes pop{
+  0%{opacity:0; transform:scale(0.2);}
+  60%{opacity:1; transform:scale(1.2);}
+  100%{opacity:1; transform:scale(1);}
+}
+
+/* ===== MAIN MESSAGE ===== */
+#message{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column;
+  justify-content:center; align-items:center;
+  opacity:0; transform:translateY(40px); 
+  transition:.8s cubic-bezier(.2,1,.2,1);
+  z-index:10;
+}
+#message.show{
+  opacity:1; transform:none;
+}
+#headline{
+  font-size:55px; font-weight:900;
+  background:linear-gradient(90deg,#fff,#ffd1dc,#ff6b81);
+  -webkit-background-clip:text; color:transparent;
+  text-align:center;
+}
+
+/* ===== HEART RAIN ===== */
+#heartRain{
+  position:fixed; inset:0; pointer-events:none; z-index:5;
+}
+.heart{
+  position:absolute;
+  width:24px; height:24px;
+  background:red;
+  clip-path:polygon(50% 80%, 90% 40%, 70% 10%, 50% 25%, 30% 10%, 10% 40%);
+  opacity:0;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  0%{transform:translateY(-10vh) rotate(0deg); opacity:0;}
+  10%{opacity:1;}
+  100%{transform:translateY(110vh) rotate(360deg); opacity:0.8;}
+}
+
+/* ===== GLITTER SPARKLE ===== */
+.sparkle{
+  position:fixed; inset:0; pointer-events:none;
+  background-image:
+    radial-gradient(circle,#ffffff20 2px,transparent 3px),
+    radial-gradient(circle,#ffffff15 1px,transparent 3px),
+    radial-gradient(circle,#ffd1dc25 2px,transparent 3px);
+  background-size:3px 3px, 4px 4px, 5px 5px;
+  animation:twinkle 6s infinite linear;
+  z-index:4;
+}
+@keyframes twinkle{
+  0%{opacity:.7}
+  50%{opacity:.3}
+  100%{opacity:.7}
+}
+
+/* ===== HEART EXPLOSION ===== */
+#heartExplode{
+  position:fixed; inset:0; pointer-events:none; z-index:30;
+}
+.explodeHeart{
+  position:absolute; left:50%; top:50%;
+  width:30px; height:30px;
+  background:red;
+  clip-path:polygon(50% 80%, 90% 40%, 70% 10%, 50% 25%, 30% 10%, 10% 40%);
+  animation:burst 1.4s ease-out forwards;
+}
+@keyframes burst{
+  0%{transform:translate(-50%,-50%) scale(.2); opacity:1;}
+  100%{transform:translate(var(--x),var(--y)) scale(0); opacity:0;}
+}
+
+/* ===== CONFETTI ===== */
+#confetti{
+  position:fixed; inset:0; pointer-events:none; z-index:40;
+}
+.conf{
+  position:absolute;
+  width:10px; height:10px;
+  opacity:0;
+  animation:confFall linear forwards;
+}
+@keyframes confFall{
+  0%{opacity:1; transform:translateY(-10vh) rotate(0deg);}
+  100%{opacity:1; transform:translateY(110vh) rotate(360deg);}
+}
+
+/* ===== FIREWORKS ===== */
+.firework{
+  position:fixed; width:4px; height:4px; border-radius:50%;
+  background:white; z-index:45;
+  animation:fw 1.2s ease-out forwards;
+}
+@keyframes fw{
+  0%{transform:translateY(100vh); opacity:1;}
+  40%{transform:translateY(20vh); opacity:1;}
+  100%{transform:translateY(20vh) scale(0); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- SPARKLES -->
+<div class="sparkle"></div>
+
+<!-- COUNTDOWN -->
+<div id="countdown">
+  <div id="countNum">3</div>
+</div>
+
+<!-- MAIN MESSAGE -->
+<div id="message">
+  <div id="headline">I LOVE YOU Sayang ❤</div>
+</div>
+
+<!-- HEART RAIN -->
+<div id="heartRain"></div>
+
+<!-- HEART EXPLOSION -->
+<div id="heartExplode"></div>
+
+<!-- CONFETTI -->
+<div id="confetti"></div>
+
+<!-- MUSIC -->
+<audio id="bgm" src="https://cdn.pixabay.com/download/audio/2023/01/10/audio_91b435abb8.mp3?filename=romantic-piano-130566.mp3"></audio>
+
+<script>
+/* ===== COUNTDOWN LOGIC ===== */
+let c = 3;
+let cd = document.getElementById("countNum");
+let box = document.getElementById("countdown");
+
+function startCountdown(){
+  let t = setInterval(()=>{
+    c--;
+    cd.style.animation="none"; cd.offsetHeight; cd.style.animation="";
+    cd.textContent = c;
+
+    if(c === 0){
+      clearInterval(t);
+      document.getElementById("message").classList.add("show");
+      box.style.display="none";
+
+      startEffects();
+      playMusic();
+    }
+  },1000);
+}
+startCountdown();
+
+/* ===== MUSIC ===== */
+function playMusic(){
+  const audio = document.getElementById("bgm");
+  audio.volume = 1;
+  audio.play().catch(()=>{});
+}
+
+/* ===== HEART RAIN ===== */
+function heartRain(){
+  setInterval(()=>{
+    let h = document.createElement("div");
+    h.className="heart";
+    h.style.left = Math.random()*100+"vw";
+    h.style.animationDuration = (4 + Math.random()*6)+"s";
+    document.getElementById("heartRain").appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+  },120);
+}
+
+/* ===== HEART EXPLOSION ===== */
+function explodeHeart(){
+  for(let i=0;i<35;i++){
+    let h = document.createElement("div");
+    h.className="explodeHeart";
+    h.style.setProperty('--x',(Math.random()*300-150)+"px");
+    h.style.setProperty('--y',(Math.random()*300-150)+"px");
+    document.getElementById("heartExplode").appendChild(h);
+    setTimeout(()=>h.remove(),1500);
+  }
+}
+
+/* ===== CONFETTI ===== */
+function launchConfetti(){
+  for(let i=0;i<60;i++){
+    let c = document.createElement("div");
+    c.className="conf";
+    c.style.left = Math.random()*100+"vw";
+    c.style.background = "hsl("+(Math.random()*360)+",90%,60%)";
+    c.style.animationDuration = (3+Math.random()*4)+"s";
+    document.getElementById("confetti").appendChild(c);
+    setTimeout(()=>c.remove(),7000);
+  }
+}
+
+/* ===== FIREWORKS ===== */
+function fireworks(){
+  for(let i=0;i<5;i++){
+    setTimeout(()=>{
+      let fw = document.createElement("div");
+      fw.className="firework";
+      fw.style.left = (20+Math.random()*60)+"vw";
+      fw.style.background = "hsl("+(Math.random()*360)+",100%,70%)";
+      document.body.appendChild(fw);
+      setTimeout(()=>fw.remove(),1300);
+    },300*i);
+  }
+}
+
+/* ===== ALL EFFECTS ===== */
+function startEffects(){
+  heartRain();
+  explodeHeart();
+  launchConfetti();
+  fireworks();
+
+  // repeat fireworks every 3s
+  setInterval(fireworks, 3000);
+
+  // repeat confetti
+  setInterval(launchConfetti, 6000);
+}
+</script>
+
+</body>
+</html>
